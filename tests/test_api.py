@@ -31,7 +31,7 @@ def client(tmp_path, monkeypatch):
                 "inference_latency_ms": 5.0,
             }
 
-    with patch("app.main.TicketPredictor", MockPredictor):
+    with patch("app.predictor.TicketPredictor", MockPredictor):
         with TestClient(app) as test_client:
             app.state.predictor = MockPredictor()
             yield test_client
